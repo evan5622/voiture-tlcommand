@@ -1,6 +1,6 @@
 radio.onReceivedString(function (maCommande) {
     if (maCommande == "gauche") {
-        wuKong.mecanumRun(wuKong.RunList.left, 50)
+        wuKong.mecanumRun(wuKong.RunList.LeftFront, 50)
         basic.showLeds(`
             . . # . .
             . # . . .
@@ -10,7 +10,7 @@ radio.onReceivedString(function (maCommande) {
             `)
     }
     if (maCommande == "droite") {
-        wuKong.mecanumRun(wuKong.RunList.right, 50)
+        wuKong.mecanumRun(wuKong.RunList.RightFront, 50)
         basic.showLeds(`
             . . # . .
             . . . # .
@@ -39,7 +39,7 @@ radio.onReceivedString(function (maCommande) {
             . . # . .
             `)
     }
-    if (maCommande == "recule") {
+    if ((0 as any) == ("recule" as any)) {
         wuKong.mecanumRun(wuKong.RunList.rear, 50)
         basic.showLeds(`
             . . # . .
@@ -48,6 +48,12 @@ radio.onReceivedString(function (maCommande) {
             . # # # .
             . . # . .
             `)
+    }
+    if (maCommande == "drift gauche") {
+        wuKong.mecanumRun(wuKong.RunList.left, 0)
+    }
+    if (maCommande == "drift droite") {
+        wuKong.mecanumRun(wuKong.RunList.right, 0)
     }
 })
 radio.setGroup(1)
