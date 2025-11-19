@@ -2,21 +2,21 @@ radio.onReceivedString(function (maCommande) {
     if (maCommande == "gauche") {
         wuKong.mecanumRun(wuKong.RunList.LeftFront, 50)
         basic.showLeds(`
-            . . # . .
-            . # . . .
-            # # # # #
-            . # . . .
-            . . # . .
+            # # # # .
+            # # . . .
+            # . # . .
+            # . . # .
+            . . . . #
             `)
     }
     if (maCommande == "droite") {
         wuKong.mecanumRun(wuKong.RunList.RightFront, 50)
         basic.showLeds(`
-            . . # . .
-            . . . # .
-            # # # # #
-            . . . # .
-            . . # . .
+            . # # # #
+            . . . # #
+            . . # . #
+            . # . . #
+            # . . . .
             `)
     }
     if (maCommande == "STOP!") {
@@ -50,10 +50,24 @@ radio.onReceivedString(function (maCommande) {
             `)
     }
     if (maCommande == "drift gauche") {
-        wuKong.mecanumRun(wuKong.RunList.left, 0)
+        wuKong.mecanumRun(wuKong.RunList.left, 50)
+        basic.showLeds(`
+            . . # . .
+            . # . . .
+            # # # # #
+            . # . . .
+            . . # . .
+            `)
     }
     if (maCommande == "drift droite") {
-        wuKong.mecanumRun(wuKong.RunList.right, 0)
+        wuKong.mecanumRun(wuKong.RunList.right, 50)
+        basic.showLeds(`
+            . . # . .
+            . . . # .
+            # # # # #
+            . . . # .
+            . . # . .
+            `)
     }
 })
 radio.setGroup(1)
