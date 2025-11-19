@@ -1,5 +1,5 @@
-radio.onReceivedString(function (receivedString) {
-    if (receivedString == "gauche") {
+radio.onReceivedString(function (maCommande) {
+    if (maCommande == "gauche") {
         wuKong.mecanumRun(wuKong.RunList.left, 50)
         basic.showLeds(`
             . . # . .
@@ -9,7 +9,7 @@ radio.onReceivedString(function (receivedString) {
             . . # . .
             `)
     }
-    if (receivedString == "droite") {
+    if (maCommande == "droite") {
         wuKong.mecanumRun(wuKong.RunList.right, 50)
         basic.showLeds(`
             . . # . .
@@ -19,7 +19,7 @@ radio.onReceivedString(function (receivedString) {
             . . # . .
             `)
     }
-    if (receivedString == "STOP!") {
+    if (maCommande == "STOP!") {
         wuKong.mecanumRun(wuKong.RunList.stop, 0)
         basic.showLeds(`
             # . . . #
@@ -29,7 +29,7 @@ radio.onReceivedString(function (receivedString) {
             # . . . #
             `)
     }
-    if (receivedString == "avance") {
+    if (maCommande == "avance") {
         wuKong.mecanumRun(wuKong.RunList.Front, 50)
         basic.showLeds(`
             . . # . .
@@ -39,7 +39,7 @@ radio.onReceivedString(function (receivedString) {
             . . # . .
             `)
     }
-    if (receivedString == "recule") {
+    if (maCommande == "recule") {
         wuKong.mecanumRun(wuKong.RunList.rear, 50)
         basic.showLeds(`
             . . # . .
@@ -51,11 +51,13 @@ radio.onReceivedString(function (receivedString) {
     }
 })
 radio.setGroup(1)
-basic.clearScreen()
-basic.pause(1000)
 wuKong.mecanumWheel(
 wuKong.ServoList.S1,
 wuKong.ServoList.S2,
 wuKong.ServoList.S3,
 wuKong.ServoList.S4
 )
+basic.forever(function () {
+    basic.clearScreen()
+    basic.pause(1000)
+})
